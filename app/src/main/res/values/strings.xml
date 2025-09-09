@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">Art Space</string>
+
+    <string name="artwork_1_title">Joel and the Sea</string>
+    <string name="artwork_1_artist">Joel K.</string>
+
+    <string name="artwork_2_title">Albanian Sunset</string>
+    <string name="artwork_2_artist">Photographer A</string>
+
+    <string name="artwork_3_title">Beautiful Beach</string>
+    <string name="artwork_3_artist">Photographer B</string>
+
+    <string name="artwork_4_title">Baltic Sunset</string>
+    <string name="artwork_4_artist">Photographer C</string>
 </resources>

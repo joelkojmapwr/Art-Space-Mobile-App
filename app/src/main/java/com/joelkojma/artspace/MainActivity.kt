@@ -4,13 +4,25 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.joelkojma.artspace.ui.theme.ArtSpaceTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,29 +31,102 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ArtSpaceTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    ArtworkGallery()
                 }
             }
         }
     }
 }
 
+data class ArtworkData(
+    @DrawableRes val image: Int,
+    @StringRes val title: Int,
+    @StringRes val artist: Int
+)
+
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
+fun ArtworkGallery(
+    modifier: Modifier = Modifier
+) {
+    val artworks = listOf(
+        ArtworkData(R.drawable.joel_and_sea, R.string.artwork_1_title, R.string.artwork_1_artist),
+        ArtworkData(R.drawable.sunset_albania, R.string.artwork_2_title, R.string.artwork_2_artist),
+        ArtworkData(R.drawable.beautiful_beach, R.string.artwork_3_title, R.string.artwork_3_artist),
+        ArtworkData(R.drawable.sunset_baltic_sea, R.string.artwork_4_title, R.string.artwork_4_artist)
+    )
+
+    // You can now iterate over the 'artworks' list to display them.
+    // For example, to display the first artwork:
+    // if (artworks.isNotEmpty()) {
+    //     Artwork(artworks[0].image)
+    //     ArtworkDescription(title = artworks[0].title, artist = artworks[0].artist)
+    // }
+
+    Column (
+        modifier = Modifier
+    ) {
+        Artwork(artworks[0].image,
+            modifier = Modifier.fillMaxWidth()
+                .padding(16.dp))
+        ArtworkDescription(
+            title = artworks[0].title,
+            artist = artworks[0].artist,
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+@Composable
+fun Artwork(
+    @DrawableRes image: Int,
+    modifier: Modifier = Modifier
+) {
+    Image(
+        painter = painterResource(image),
+        contentDescription = null,
         modifier = modifier
     )
 }
 
-@Preview(showBackground = true)
+@Composable
+fun NavigationAndDescription(
+    @StringRes title: Int, // Changed to @StringRes Int
+    @StringRes artist: Int, // Changed to @StringRes Int
+    modifier: Modifier = Modifier
+) {
+
+}
+
+@Composable
+fun ArtworkDescription(
+    @StringRes title: Int, // Changed to @StringRes Int
+    @StringRes artist: Int, // Changed to @StringRes Int
+    modifier: Modifier = Modifier
+) {
+    Column (
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+    ) {
+        Text(
+            text = stringResource(title), // Changed to stringResource(title)
+            modifier = Modifier,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            text = stringResource(artist), // Changed to stringResource(artist)
+        )
+    }
+}
+
+@Preview(showBackground = true,
+    showSystemUi = true)
 @Composable
 fun GreetingPreview() {
     ArtSpaceTheme {
-        Greeting("Android")
+        ArtworkGallery(
+            modifier = Modifier.fillMaxSize()
+        )
     }
 }
