@@ -9,13 +9,22 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -56,6 +65,8 @@ fun ArtworkGallery(
         ArtworkData(R.drawable.sunset_baltic_sea, R.string.artwork_4_title, R.string.artwork_4_artist)
     )
 
+    var currentArtworkIndex by remember { mutableIntStateOf(0) }
+
     // You can now iterate over the 'artworks' list to display them.
     // For example, to display the first artwork:
     // if (artworks.isNotEmpty()) {
@@ -64,15 +75,21 @@ fun ArtworkGallery(
     // }
 
     Column (
-        modifier = Modifier
+        modifier = modifier
     ) {
-        Artwork(artworks[0].image,
-            modifier = Modifier.fillMaxWidth()
-                .padding(16.dp))
-        ArtworkDescription(
-            title = artworks[0].title,
-            artist = artworks[0].artist,
-            modifier = Modifier.fillMaxWidth()
+        Artwork(artworks[currentArtworkIndex].image,
+            modifier = Modifier.fillMaxSize()
+                .padding(
+                    16.dp
+                )
+                .weight(86f)
+        )
+        NavigationAndDescription(
+            title = artworks[currentArtworkIndex].title,
+            artist = artworks[currentArtworkIndex].artist,
+            previous = { currentArtworkIndex = (currentArtworkIndex - 1 + artworks.size) % artworks.size },
+            next = { currentArtworkIndex = (currentArtworkIndex + 1) % artworks.size },
+            modifier = Modifier.fillMaxWidth().weight(12f).padding(top = 16.dp)
         )
     }
 }
@@ -92,9 +109,39 @@ fun Artwork(
 @Composable
 fun NavigationAndDescription(
     @StringRes title: Int, // Changed to @StringRes Int
-    @StringRes artist: Int, // Changed to @StringRes Int
+    @StringRes artist: Int,
+    next: () -> Unit,
+    previous: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    Row (
+        horizontalArrangement = Arrangement.SpaceAround,
+        modifier = modifier
+    ) {
+        Button(
+            onClick = previous,
+            modifier = Modifier
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "previous"
+            )
+        }
+        ArtworkDescription(
+            title = title,
+            artist = artist,
+            modifier = Modifier
+        )
+        Button(
+            onClick = next,
+            modifier = Modifier
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                contentDescription = "next"
+            )
+        }
+    }
 
 }
 
