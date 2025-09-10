@@ -7,17 +7,23 @@ import androidx.activity.enableEdgeToEdge
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -41,7 +48,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             ArtSpaceTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    ArtworkGallery()
+                    ArtworkGallery(
+                        modifier = Modifier.fillMaxSize()
+                            .background(MaterialTheme.colorScheme.secondary)
+                    )
                 }
             }
         }
@@ -90,6 +100,7 @@ fun ArtworkGallery(
             previous = { currentArtworkIndex = (currentArtworkIndex - 1 + artworks.size) % artworks.size },
             next = { currentArtworkIndex = (currentArtworkIndex + 1) % artworks.size },
             modifier = Modifier.fillMaxWidth().weight(12f).padding(top = 16.dp)
+                .background(MaterialTheme.colorScheme.background)
         )
     }
 }
@@ -116,15 +127,23 @@ fun NavigationAndDescription(
 ) {
     Row (
         horizontalArrangement = Arrangement.SpaceAround,
+        verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
     ) {
         Button(
             onClick = previous,
-            modifier = Modifier
+            modifier = Modifier.size(64.dp),
+            shape = CircleShape,
+            contentPadding = PaddingValues(16.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = Color.Black
+            )
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "previous"
+                contentDescription = "previous",
+                modifier = Modifier.size(64.dp)
             )
         }
         ArtworkDescription(
@@ -134,11 +153,18 @@ fun NavigationAndDescription(
         )
         Button(
             onClick = next,
-            modifier = Modifier
+            modifier = Modifier.size(64.dp),
+            shape = CircleShape,
+            contentPadding = PaddingValues(16.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = Color.Black
+            )
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                contentDescription = "next"
+                contentDescription = "next",
+                modifier = Modifier.size(64.dp),
             )
         }
     }
@@ -174,6 +200,7 @@ fun GreetingPreview() {
     ArtSpaceTheme {
         ArtworkGallery(
             modifier = Modifier.fillMaxSize()
+                .background(MaterialTheme.colorScheme.secondary)
         )
     }
 }
